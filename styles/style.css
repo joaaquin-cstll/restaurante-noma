@@ -553,7 +553,7 @@ h3 {
     overflow: visible;
     padding: 1rem var(--pad);
     font-size: 0.85rem;
-    transition: color 0.3s ease;
+    transition: color 0.3s ease, background 0.3s ease, padding-left 0.3s ease;
   }
 
   .nav-link::before,
@@ -567,7 +567,13 @@ h3 {
     transform: none;
   }
 
-  .nav-link:hover,
+  /* hover en el móvil: color acento + desplazamiento leve a la derecha + fondo suave */
+  .nav-link:hover {
+    color: var(--accent-dark);
+    background: var(--surface);
+    padding-left: calc(var(--pad) + 6px);
+  }
+
   .nav-link[aria-current] {
     color: var(--accent-dark);
   }
@@ -578,6 +584,13 @@ h3 {
     flex: 0 0 44px;
     width: 44px;
     height: 44px;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+  }
+
+  /* hover sobre el botón */
+  .burger:hover {
+    background: var(--surface);
   }
 
   /* líneas del menu burguer*/
@@ -587,6 +600,12 @@ h3 {
       linear-gradient(var(--text), var(--text)) center 32% / 26px 2px no-repeat,
       linear-gradient(var(--text), var(--text)) center 50% / 26px 2px no-repeat,
       linear-gradient(var(--text), var(--text)) center 68% / 26px 2px no-repeat;
+    transition: opacity 0.3s ease;
+  }
+
+  /* al hacer hover las líneas se atenúan suavemente */
+  .burger:hover .burger-open {
+    opacity: 0.45;
   }
 
   /* cruzaremos las líneas para formar la X */

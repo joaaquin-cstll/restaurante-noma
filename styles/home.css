@@ -60,14 +60,14 @@
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
-  margin-top: clamp(1.25rem, 4vw, 2rem); /* espacio sobre el carrusel: de 20 px a 32 px */
+  margin-top: clamp(1.25rem, 4vw, 2rem);
 
-  /* ocultar botones reales */
+  /* ocultar checkbox */
   input {
     display: none;
   }
 
-  /* flechas (todas ocultas de partida; se muestran según el estado) */
+  /* flechas (se muestran según el estado) */
   .arrow {
     position: absolute;
     top: 50%;
@@ -94,8 +94,12 @@
     transform: translateY(-50%) scale(1.1);
   }
 
-  .prev { left: 0.75rem; }
-  .next { right: 0.75rem; }
+  .prev { 
+    left: 0.75rem; 
+  }
+  .next { 
+    right: 0.75rem; 
+  }
 
   /* puntos del carrusel */
   .carousel__dots {
@@ -128,7 +132,7 @@
   overflow: hidden;
 }
 
-/* cinta con las 3 experiencias: en escritorio caben 2 (3 / 2 = 150%) */
+/* cinta con las 3 experiencias en escritorio caben 2*/
 .carousel__track {
   display: flex;
   width: 150%;
@@ -140,7 +144,7 @@
   padding: 0 12px; /* separación de 24px entre tarjetas */
 }
 
-/* Card de experiencia: foto completa y texto que se despliega al pasar el ratón */
+/* Card de experiencia foto  y texto desplegable al pasar ratón */
 .experience {
   position: relative;
   margin: 0;
@@ -156,7 +160,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  padding: clamp(0.75rem, 2vw, 1rem); /* relleno del figcaption sobre la foto: de 12 px a 16 px */
+  padding: clamp(0.75rem, 2vw, 1rem);
   background: rgba(0, 0, 0, 0.55);
   color: #fff;
   font-size: 0.8rem;
@@ -180,7 +184,7 @@
   margin-top: 0.4rem;
   opacity: 1;
 }
-/* en pantallas táctiles no hay hover: el texto se muestra siempre */
+
 @media (hover: none) {
   .experience figcaption p {
     max-height: none;
@@ -190,7 +194,6 @@
 }
 
 /* ------------ Controlar el Slider --------------- */
-/* Cada posición desplaza la cinta un 33.3333% (1 tarjeta de 3) */
 #s1:checked ~ .carousel__stage .carousel__track {
   transform: translateX(0);
 }
@@ -199,7 +202,7 @@
   transform: translateX(-33.3333%);
 }
 
-/* Punto activo: cambia a color acento oscuro y crece un poco */
+/* cambia a color acento oscuro y crece un poco */
 #s1:checked ~ .carousel__dots label[for="s1"],
 #s2:checked ~ .carousel__dots label[for="s2"],
 #s3:checked ~ .carousel__dots label[for="s3"] {
@@ -207,13 +210,13 @@
   transform: scale(1.2);
 }
 
-/* Primera posición: solo flecha derecha; segunda: solo izquierda */
+/* solo flecha derecha / segunda solo izquierda */
 #s1:checked ~ .carousel__stage .n1,
 #s2:checked ~ .carousel__stage .p2 {
   display: block;
 }
 
-/* Móvil: una card cada vez (3 / 1 = 300%), tres posiciones */
+/* Móvil */
 @media (max-width: 640px) {
   .carousel__track {
     width: 300%;
