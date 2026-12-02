@@ -1,3 +1,90 @@
+/* Hero: ocupa toda la pantalla (100vh menos la altura de la cabecera) */
+.hero {
+  min-height: calc(100vh - var(--header-h));
+  padding-block: clamp(3rem, 6vh, 5rem);
+  display: flex;
+  align-items: center;
+}
+
+/* Hacemos el contenedor del hero más ancho para aprovechar la pantalla */
+.hero .container {
+  width: 100%;
+  max-width: min(1440px, 92vw);
+}
+
+/* Grid/Flex interno del hero (texto + foto) con más aire */
+.hero .container > * {
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+/* Eyebrow del hero */
+.hero .eyebrow {
+  display: block;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  font-size: clamp(0.85rem, 0.95vw, 1rem);
+  letter-spacing: 0.25em;
+}
+
+/* Título principal (NOMA) mucho más protagonista */
+.hero h1 {
+  margin: 0 0 clamp(1.25rem, 2.5vw, 2rem);
+  font-size: clamp(3.75rem, 2.5rem + 5vw, 6.5rem);
+  line-height: 1;
+}
+
+/* Subtítulo ("Local product, time and calm.") y párrafo */
+.hero .lead,
+.hero h2,
+.hero p:first-of-type {
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.65rem);
+  line-height: 1.4;
+}
+
+.hero p {
+  max-width: 52ch;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.65;
+}
+
+/* Contenedor de botones del hero: fuerza 2 columnas exactamente iguales */
+.hero div:has(> .btn),
+.hero div:has(> button),
+.hero div:has(> a[class*="btn"]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 460px;
+}
+
+/* Botones exactamente del mismo tamaño y centrados */
+.hero .btn,
+.hero button,
+.hero a[class*="btn"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: clamp(1rem, 1.6vw, 1.25rem) 1.5rem;
+  font-size: clamp(0.9rem, 0.95vw, 1.05rem);
+  letter-spacing: 0.15em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Imagen del hero más grande */
+.hero img {
+  width: 100%;
+  min-height: clamp(420px, 58vh, 650px);
+  object-fit: cover;
+}
+
+/* Separación del eyebrow respecto a los stats */
+.eyebrow:has(+ .stats) {
+  display: block;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -144,7 +231,7 @@
   padding: 0 12px; /* separación de 24px entre tarjetas */
 }
 
-/* Card de experiencia foto  y texto desplegable al pasar ratón */
+/* Card de experiencia foto y texto desplegable al pasar ratón */
 .experience {
   position: relative;
   margin: 0;
@@ -218,6 +305,13 @@
 
 /* Móvil */
 @media (max-width: 640px) {
+  .hero div:has(> .btn),
+  .hero div:has(> button),
+  .hero div:has(> a[class*="btn"]) {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
   .carousel__track {
     width: 300%;
   }
